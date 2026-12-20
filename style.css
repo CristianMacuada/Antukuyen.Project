@@ -160,3 +160,6 @@ h1.hero-h{max-width:8em}
 .form select option{color:#222}
 .form .ok{color:var(--orange)}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.px img{transform:none}}
+
+/* larger small photos */
+.s-small{width:min(320px,62%);height:auto;aspect-ratio:4/5;margin-right:clamp(1rem,4vw,3rem)}
