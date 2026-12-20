@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Antukuyen</title>
+<meta name="description" content="Get in touch with AntüKuyen.">
+<meta property="og:title" content="Contact | Antukuyen">
+<meta property="og:description" content="Get in touch with AntüKuyen.">
+<meta property="og:image" content="images/hero.webp">
+<meta name="theme-color" content="#373538">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-bar">
+  <a class="nav-logo" href="index.html" aria-label="AntüKuyen home"><svg class="logo" viewBox="0 0 95.84 38.18" role="img" aria-label="AntüKuyen" width="128">
+<g><circle class="sun" cx="17.61" cy="18.32" r="9.46"/><path class="sun" d="M20.46,9.51c2.52-7.07-3.18-8.84-2.9-8.76"/><path class="sun" d="M26.96,17.29c7.37-1.38,6.02-7.61,6.15-6.88"/><path class="sun" d="M21.35,27.12c4.63,5.9,9.49,1.85,8.94,2.27"/><path class="sun" d="M10.27,24.08c-4.09,6.29,1.38,9.62.77,9.19"/><path class="sun" d="M9.75,13.09C2.97,9.89.66,15.37.75,15.14"/>
+<circle class="sunline" cx="17.61" cy="18.32" r="9.46"/>
+<path class="moon" d="M22.81,21.85c-4.25,3-11.09,1.34-14.2-.6,1.78,6.46,11.07,11.91,19.08,6.34,5.68-3.95,7.01-11.8,3.03-17.46-.99-1.4-2.21-2.54-3.58-3.4,2.25,5.31.58,11.66-4.33,15.11Z"/></g>
+<text transform="translate(38.06 35.14)" textLength="57.6" lengthAdjust="spacingAndGlyphs"><tspan class="a">Antü</tspan><tspan class="b">Kuyen</tspan></text></svg></a>
+  <nav aria-label="Main"><div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a class="cta" href="contact.html" aria-current="page">Contact Us</a>
+  </div></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><h1>Talk to us!</h1></section>
+<!-- FORM SETUP: go to web3forms.com, enter the business email, and paste the access key you receive by email in place of YOUR_ACCESS_KEY below. -->
+<form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+  <input type="hidden" name="subject" value="New message from the AntüKuyen website">
+  <input type="hidden" name="from_name" value="AntüKuyen website">
+  <label>Name<input type="text" name="name" autocomplete="name" required></label>
+  <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+  <label>I'm writing about
+    <select name="topic">
+      <option>An order</option>
+      <option>Wholesale or stores</option>
+      <option>A question</option>
+      <option>Something else</option>
+    </select>
+  </label>
+  <label>Message<textarea name="message" required></textarea></label>
+  <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit">Contact us</button>
+  <p class="note" id="form-note" role="status"></p>
+</form>
+<script>
+(function(){
+  var f=document.getElementById('contact-form'),n=document.getElementById('form-note');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.access_key.value==='YOUR_ACCESS_KEY'){n.textContent='This form is not connected yet.';return;}
+    n.className='note';n.textContent='Sending...';
+    fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json();})
+      .then(function(d){if(d.success){f.reset();n.className='note ok';n.textContent='Thank you. Your message was sent and we will reply by e-mail.';}else{n.textContent='Something went wrong. Please try again.';}})
+      .catch(function(){n.textContent='Something went wrong. Please try again.';});
+  });
+})();
+</script>
+</main>
+<footer>
+  <svg class="logo flogo" viewBox="0 0 95.84 38.18" role="img" aria-label="AntüKuyen" width="176">
+<g><circle class="sun" cx="17.61" cy="18.32" r="9.46"/><path class="sun" d="M20.46,9.51c2.52-7.07-3.18-8.84-2.9-8.76"/><path class="sun" d="M26.96,17.29c7.37-1.38,6.02-7.61,6.15-6.88"/><path class="sun" d="M21.35,27.12c4.63,5.9,9.49,1.85,8.94,2.27"/><path class="sun" d="M10.27,24.08c-4.09,6.29,1.38,9.62.77,9.19"/><path class="sun" d="M9.75,13.09C2.97,9.89.66,15.37.75,15.14"/>
+<circle class="sunline" cx="17.61" cy="18.32" r="9.46"/>
+<path class="moon" d="M22.81,21.85c-4.25,3-11.09,1.34-14.2-.6,1.78,6.46,11.07,11.91,19.08,6.34,5.68-3.95,7.01-11.8,3.03-17.46-.99-1.4-2.21-2.54-3.58-3.4,2.25,5.31.58,11.66-4.33,15.11Z"/></g>
+<text transform="translate(38.06 35.14)" textLength="57.6" lengthAdjust="spacingAndGlyphs"><tspan class="a">Antü</tspan><tspan class="b">Kuyen</tspan></text></svg>
+    <p>Copyright &copy; 2025 AntüKuyen. All rights reserved.</p>
+  
+</footer>
+</body>
+</html>
